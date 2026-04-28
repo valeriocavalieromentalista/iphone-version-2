@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Calculator" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="application-name" content="Calculator" />
+    <meta name="format-detection" content="telephone=no" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMDAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PScxMTInIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSc2MCcgeT0nNjAnIHdpZHRoPSczOTInIGhlaWdodD0nMTEwJyByeD0nMzYnIGZpbGw9JyMwYjBiMGInLz48cmVjdCB4PSc3MicgeT0nMjAwJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzExMCcgcng9JzU1JyBmaWxsPScjYTVhNWE1Jy8+PHJlY3QgeD0nMjAxJyB5PScyMDAnIHdpZHRoPScxMTAnIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyNhNWE1YTUnLz48cmVjdCB4PSczMzAnIHk9JzIwMCcgd2lkdGg9JzExMCcgaGVpZ2h0PScyMzknIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScvPjxyZWN0IHg9JzcyJyB5PSczMjknIHdpZHRoPScyMzknIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyMzMzMzMzMnLz48cmVjdCB4PSczMzAnIHk9JzQ1OCcgd2lkdGg9JzExMCcgaGVpZ2h0PScxMTAnIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMCAtNzIpJy8+PGNpcmNsZSBjeD0nMzg1JyBjeT0nMjU1JyByPScxNCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nMC45MicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1NScgcj0nMTQnIGZpbGw9JyMwMDAnIG9wYWNpdHk9JzAuNzUnLz48L3N2Zz4="
+    />
+    <link
+      rel="icon"
+      sizes="512x512"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMDAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PScxMTInIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSc2MCcgeT0nNjAnIHdpZHRoPSczOTInIGhlaWdodD0nMTEwJyByeD0nMzYnIGZpbGw9JyMwYjBiMGInLz48cmVjdCB4PSc3MicgeT0nMjAwJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzExMCcgcng9JzU1JyBmaWxsPScjYTVhNWE1Jy8+PHJlY3QgeD0nMjAxJyB5PScyMDAnIHdpZHRoPScxMTAnIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyNhNWE1YTUnLz48cmVjdCB4PSczMzAnIHk9JzIwMCcgd2lkdGg9JzExMCcgaGVpZ2h0PScyMzknIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScvPjxyZWN0IHg9JzcyJyB5PSczMjknIHdpZHRoPScyMzknIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyMzMzMzMzMnLz48cmVjdCB4PSczMzAnIHk9JzQ1OCcgd2lkdGg9JzExMCcgaGVpZ2h0PScxMTAnIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMCAtNzIpJy8+PGNpcmNsZSBjeD0nMzg1JyBjeT0nMjU1JyByPScxNCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nMC45MicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1NScgcj0nMTQnIGZpbGw9JyMwMDAnIG9wYWNpdHk9JzAuNzUnLz48L3N2Zz4="
+      type="image/svg+xml"
+    />
+    <link
+      rel="icon"
+      sizes="192x192"
+      href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMDAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PScxMTInIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSc2MCcgeT0nNjAnIHdpZHRoPSczOTInIGhlaWdodD0nMTEwJyByeD0nMzYnIGZpbGw9JyMwYjBiMGInLz48cmVjdCB4PSc3MicgeT0nMjAwJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzExMCcgcng9JzU1JyBmaWxsPScjYTVhNWE1Jy8+PHJlY3QgeD0nMjAxJyB5PScyMDAnIHdpZHRoPScxMTAnIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyNhNWE1YTUnLz48cmVjdCB4PSczMzAnIHk9JzIwMCcgd2lkdGg9JzExMCcgaGVpZ2h0PScyMzknIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScvPjxyZWN0IHg9JzcyJyB5PSczMjknIHdpZHRoPScyMzknIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyMzMzMzMzMnLz48cmVjdCB4PSczMzAnIHk9JzQ1OCcgd2lkdGg9JzExMCcgaGVpZ2h0PScxMTAnIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMCAtNzIpJy8+PGNpcmNsZSBjeD0nMzg1JyBjeT0nMjU1JyByPScxNCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nMC45MicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1NScgcj0nMTQnIGZpbGw9JyMwMDAnIG9wYWNpdHk9JzAuNzUnLz48L3N2Zz4="
+      type="image/svg+xml"
+    />
+    <script id="inline-webmanifest" type="application/json">
+      {
+        "name": "iOS 17 Calculator Clone",
+        "short_name": "Calculator",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "portrait-primary",
+        "background_color": "#000000",
+        "theme_color": "#000000",
+        "icons": [
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMDAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PScxMTInIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSc2MCcgeT0nNjAnIHdpZHRoPSczOTInIGhlaWdodD0nMTEwJyByeD0nMzYnIGZpbGw9JyMwYjBiMGInLz48cmVjdCB4PSc3MicgeT0nMjAwJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzExMCcgcng9JzU1JyBmaWxsPScjYTVhNWE1Jy8+PHJlY3QgeD0nMjAxJyB5PScyMDAnIHdpZHRoPScxMTAnIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyNhNWE1YTUnLz48cmVjdCB4PSczMzAnIHk9JzIwMCcgd2lkdGg9JzExMCcgaGVpZ2h0PScyMzknIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScvPjxyZWN0IHg9JzcyJyB5PSczMjknIHdpZHRoPScyMzknIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyMzMzMzMzMnLz48cmVjdCB4PSczMzAnIHk9JzQ1OCcgd2lkdGg9JzExMCcgaGVpZ2h0PScxMTAnIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMCAtNzIpJy8+PGNpcmNsZSBjeD0nMzg1JyBjeT0nMjU1JyByPScxNCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nMC45MicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1NScgcj0nMTQnIGZpbGw9JyMwMDAnIG9wYWNpdHk9JzAuNzUnLz48L3N2Zz4=",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+          },
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyB2aWV3Qm94PScwIDAgNTEyIDUxMic+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjMWExYTFhJy8+PHN0b3Agb2Zmc2V0PScxJyBzdG9wLWNvbG9yPScjMDAwJy8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9JzUxMicgaGVpZ2h0PSc1MTInIHJ4PScxMTInIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSc2MCcgeT0nNjAnIHdpZHRoPSczOTInIGhlaWdodD0nMTEwJyByeD0nMzYnIGZpbGw9JyMwYjBiMGInLz48cmVjdCB4PSc3MicgeT0nMjAwJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzExMCcgcng9JzU1JyBmaWxsPScjYTVhNWE1Jy8+PHJlY3QgeD0nMjAxJyB5PScyMDAnIHdpZHRoPScxMTAnIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyNhNWE1YTUnLz48cmVjdCB4PSczMzAnIHk9JzIwMCcgd2lkdGg9JzExMCcgaGVpZ2h0PScyMzknIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScvPjxyZWN0IHg9JzcyJyB5PSczMjknIHdpZHRoPScyMzknIGhlaWdodD0nMTEwJyByeD0nNTUnIGZpbGw9JyMzMzMzMzMnLz48cmVjdCB4PSczMzAnIHk9JzQ1OCcgd2lkdGg9JzExMCcgaGVpZ2h0PScxMTAnIHJ4PSc1NScgZmlsbD0nI2ZmOWYwYScgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMCAtNzIpJy8+PGNpcmNsZSBjeD0nMzg1JyBjeT0nMjU1JyByPScxNCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nMC45MicvPjxjaXJjbGUgY3g9JzI1NicgY3k9JzI1NScgcj0nMTQnIGZpbGw9JyMwMDAnIG9wYWNpdHk9JzAuNzUnLz48L3N2Zz4=",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+          }
+        ]
+      }
+    </script>
+    <title>iOS 17 Calculator Clone</title>
+    <style>
+      :root {
+        --bg: #000000;
+        --num-bg: #333333;
+        --num-text: #ffffff;
+        --op-bg: #ff9f0a;
+        --op-text: #ffffff;
+        --special-bg: #a5a5a5;
+        --special-text: #000000;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        background: var(--bg);
+        overflow: hidden;
+        font-family: "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        touch-action: manipulation;
+      }
+
+      body {
+        position: fixed;
+        inset: 0;
+      }
+
+      .app {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 520px;
+        margin: 0 auto;
+        padding: max(env(safe-area-inset-top), 10px) 8px
+          max(env(safe-area-inset-bottom), 20px);
+        display: flex;
+        flex-direction: column;
+        background: #000;
+      }
+
+      .display-wrap {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 0 8px 8px;
+        min-height: 24%;
+      }
+
+      .display {
+        color: #fff;
+        width: 100%;
+        text-align: right;
+        font-weight: 300;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
+      }
+
+      .pad {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .btn {
+        position: relative;
+        border: none;
+        border-radius: 999px;
+        height: clamp(68px, 11.3vh, 90px);
+        font-size: clamp(32px, 5.1vh, 39px);
+        font-weight: 400;
+        line-height: 1;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        transition: filter 100ms ease, transform 80ms ease;
+      }
+
+      .btn.num {
+        background: var(--num-bg);
+        color: var(--num-text);
+      }
+
+      .btn.op {
+        background: var(--op-bg);
+        color: var(--op-text);
+      }
+
+      .btn.op.selected {
+        background: #ffffff;
+        color: #ff9f0a;
+        filter: none;
+        transform: none;
+      }
+
+      .btn.op.selected.pressed {
+        filter: brightness(0.92);
+        transform: scale(0.985);
+      }
+
+      .btn.special {
+        background: var(--special-bg);
+        color: var(--special-text);
+      }
+
+      .btn.zero {
+        grid-column: span 2;
+        text-align: left;
+        padding-left: 30px;
+      }
+
+      .btn.pressed {
+        filter: brightness(1.26);
+        transform: scale(0.985);
+      }
+
+      .btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+          inset 0 1px 0 rgba(0, 0, 0, 0.22);
+      }
+
+      @media (max-height: 640px) {
+        .app {
+          padding-left: 8px;
+          padding-right: 8px;
+        }
+        .pad {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="display-wrap">
+        <div id="display" class="display">0</div>
+      </section>
+
+      <section class="pad">
+        <button class="btn special" data-key="ac">AC</button>
+        <button class="btn special" data-key="sign">+/-</button>
+        <button class="btn special" data-key="percent">%</button>
+        <button class="btn op" data-key="divide">÷</button>
+
+        <button class="btn num" data-key="7">7</button>
+        <button class="btn num" data-key="8">8</button>
+        <button class="btn num" data-key="9">9</button>
+        <button class="btn op" data-key="multiply">x</button>
+
+        <button class="btn num" data-key="4">4</button>
+        <button class="btn num" data-key="5">5</button>
+        <button class="btn num" data-key="6">6</button>
+        <button class="btn op" data-key="subtract">-</button>
+
+        <button class="btn num" data-key="1">1</button>
+        <button class="btn num" data-key="2">2</button>
+        <button class="btn num" data-key="3">3</button>
+        <button class="btn op" data-key="add" id="addButton">+</button>
+
+        <button class="btn num zero" data-key="0">0</button>
+        <button class="btn num" data-key="decimal">.</button>
+        <button class="btn op" data-key="equals">=</button>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const manifestTag = document.getElementById("inline-webmanifest");
+        if (manifestTag) {
+          const manifestBlob = new Blob([manifestTag.textContent.trim()], {
+            type: "application/manifest+json",
+          });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.createElement("link");
+          manifestLink.rel = "manifest";
+          manifestLink.href = manifestUrl;
+          document.head.appendChild(manifestLink);
+        }
+
+        const displayEl = document.getElementById("display");
+        const addButton = document.getElementById("addButton");
+        const buttons = Array.from(document.querySelectorAll(".btn"));
+
+        const Operation = {
+          none: "none",
+          add: "add",
+          subtract: "subtract",
+          multiply: "multiply",
+          divide: "divide",
+        };
+
+        let display = "0";
+        let accumulator = 0;
+        let operandBuffer = null;
+        let pendingOp = Operation.none;
+        let isTypingNumber = false;
+        let didCompleteCalculation = false;
+        let acPressedAfterCompletion = false;
+
+        // Hidden Toxic Force
+        let toxicTargetNumber = null;
+        let forceArmedForNextMultiply = false;
+        let forceActiveForCurrentMultiply = false;
+
+        // Hidden Peek
+        let currentAdditionFirstOperand = null;
+        let lastAdditionFirstOperand = null;
+
+        let addHoldTimer = null;
+        /** Silent Toxic Force: suppress + “selected” highlight once after a 2s long-press. */
+        let suppressAddOperatorHighlightOnce = false;
+
+        function clearOperatorSelectionVisual() {
+          buttons.forEach((btn) => {
+            if (btn.classList.contains("op")) btn.classList.remove("selected");
+          });
+        }
+
+        function keyFromPendingOperation(op) {
+          switch (op) {
+            case Operation.divide:
+              return "divide";
+            case Operation.multiply:
+              return "multiply";
+            case Operation.subtract:
+              return "subtract";
+            case Operation.add:
+              return "add";
+            default:
+              return null;
+          }
+        }
+
+        function syncOperatorSelection() {
+          clearOperatorSelectionVisual();
+          if (
+            suppressAddOperatorHighlightOnce &&
+            pendingOp === Operation.add
+          ) {
+            suppressAddOperatorHighlightOnce = false;
+            return;
+          }
+          const key = keyFromPendingOperation(pendingOp);
+          if (!key) return;
+          const el = document.querySelector(`[data-key="${key}"]`);
+          if (el && el.classList.contains("op")) el.classList.add("selected");
+        }
+
+        function parseDisplay() {
+          const n = Number(display);
+          return Number.isFinite(n) ? n : 0;
+        }
+
+        function formatValue(value) {
+          if (!Number.isFinite(value)) return "Error";
+          if (Math.trunc(value) === value) return String(Math.trunc(value));
+          return String(value);
+        }
+
+        function updateDisplay() {
+          displayEl.textContent = display;
+          displayEl.style.fontSize = calcDisplayFontSize(display) + "px";
+        }
+
+        function calcDisplayFontSize(text) {
+          const base = Math.min(window.innerWidth * 0.235, 96);
+          const len = text.length;
+          if (len <= 6) return base;
+          if (len <= 9) return base * 0.82;
+          if (len <= 12) return base * 0.66;
+          if (len <= 16) return base * 0.53;
+          return base * 0.45;
+        }
+
+        function applyOperation(left, right, op) {
+          switch (op) {
+            case Operation.add:
+              return left + right;
+            case Operation.subtract:
+              return left - right;
+            case Operation.multiply:
+              return left * right;
+            case Operation.divide:
+              return right === 0 ? NaN : left / right;
+            default:
+              return right;
+          }
+        }
+
+        function inputDigit(d) {
+          clearOperatorSelectionVisual();
+          acPressedAfterCompletion = false;
+          didCompleteCalculation = false;
+          if (isTypingNumber) {
+            display = display === "0" ? d : display + d;
+          } else {
+            display = d;
+            isTypingNumber = true;
+          }
+          updateDisplay();
+        }
+
+        function inputDecimal() {
+          clearOperatorSelectionVisual();
+          acPressedAfterCompletion = false;
+          didCompleteCalculation = false;
+          if (!isTypingNumber) {
+            display = "0.";
+            isTypingNumber = true;
+          } else if (!display.includes(".")) {
+            display += ".";
+          }
+          updateDisplay();
+        }
+
+        function clearAll() {
+          if (didCompleteCalculation) acPressedAfterCompletion = true;
+          display = "0";
+          accumulator = 0;
+          operandBuffer = null;
+          pendingOp = Operation.none;
+          isTypingNumber = false;
+          forceActiveForCurrentMultiply = false;
+          syncOperatorSelection();
+          updateDisplay();
+        }
+
+        function toggleSign() {
+          acPressedAfterCompletion = false;
+          if (display === "0") return;
+          display = display.startsWith("-") ? display.slice(1) : "-" + display;
+          didCompleteCalculation = false;
+          updateDisplay();
+        }
+
+        function percent() {
+          const result = parseDisplay() / 100;
+          display = formatValue(result);
+          isTypingNumber = false;
+          acPressedAfterCompletion = false;
+          didCompleteCalculation = false;
+          updateDisplay();
+        }
+
+        function setOperation(op) {
+          acPressedAfterCompletion = false;
+          const current = parseDisplay();
+
+          if (pendingOp !== Operation.none && isTypingNumber) {
+            const result =
+              forceActiveForCurrentMultiply &&
+              pendingOp === Operation.multiply &&
+              toxicTargetNumber !== null
+                ? Number(toxicTargetNumber)
+                : applyOperation(accumulator, current, pendingOp);
+            accumulator = result;
+            display = formatValue(result);
+          } else {
+            accumulator = current;
+          }
+
+          operandBuffer = current;
+          pendingOp = op;
+          isTypingNumber = false;
+          didCompleteCalculation = false;
+
+          if (op === Operation.add) {
+            currentAdditionFirstOperand = accumulator;
+          }
+
+          if (op === Operation.multiply && forceArmedForNextMultiply && toxicTargetNumber !== null) {
+            forceActiveForCurrentMultiply = true;
+            accumulator = Number(toxicTargetNumber);
+            forceArmedForNextMultiply = false;
+          } else {
+            forceActiveForCurrentMultiply = false;
+          }
+          syncOperatorSelection();
+          updateDisplay();
+        }
+
+        function equals() {
+          if (acPressedAfterCompletion && lastAdditionFirstOperand !== null) {
+            display = formatValue(lastAdditionFirstOperand);
+            isTypingNumber = false;
+            didCompleteCalculation = true;
+            acPressedAfterCompletion = false;
+            syncOperatorSelection();
+            updateDisplay();
+            return;
+          }
+
+          if (pendingOp === Operation.none) {
+            didCompleteCalculation = true;
+            acPressedAfterCompletion = false;
+            syncOperatorSelection();
+            updateDisplay();
+            return;
+          }
+
+          const right = isTypingNumber ? parseDisplay() : operandBuffer ?? accumulator;
+          const result =
+            forceActiveForCurrentMultiply &&
+            pendingOp === Operation.multiply &&
+            toxicTargetNumber !== null
+              ? Number(toxicTargetNumber)
+              : applyOperation(accumulator, right, pendingOp);
+
+          if (pendingOp === Operation.add && currentAdditionFirstOperand !== null) {
+            lastAdditionFirstOperand = currentAdditionFirstOperand;
+          }
+
+          display = formatValue(result);
+          accumulator = result;
+          operandBuffer = right;
+          isTypingNumber = false;
+          pendingOp = Operation.none;
+          didCompleteCalculation = true;
+          acPressedAfterCompletion = false;
+          forceActiveForCurrentMultiply = false;
+          syncOperatorSelection();
+          updateDisplay();
+        }
+
+        function activateToxicForce() {
+          toxicTargetNumber = display;
+          forceArmedForNextMultiply = true;
+          suppressAddOperatorHighlightOnce = true;
+          display = "0";
+          isTypingNumber = false;
+          updateDisplay();
+        }
+
+        function handleKey(key) {
+          if (/^\d$/.test(key)) {
+            inputDigit(key);
+            return;
+          }
+          switch (key) {
+            case "decimal":
+              inputDecimal();
+              break;
+            case "ac":
+              clearAll();
+              break;
+            case "sign":
+              toggleSign();
+              break;
+            case "percent":
+              percent();
+              break;
+            case "divide":
+              setOperation(Operation.divide);
+              break;
+            case "multiply":
+              setOperation(Operation.multiply);
+              break;
+            case "subtract":
+              setOperation(Operation.subtract);
+              break;
+            case "add":
+              setOperation(Operation.add);
+              break;
+            case "equals":
+              equals();
+              break;
+            default:
+              break;
+          }
+        }
+
+        buttons.forEach((btn) => {
+          if (btn.dataset.key === "add") return;
+
+          btn.addEventListener("pointerdown", () => btn.classList.add("pressed"));
+          btn.addEventListener("pointerup", () => btn.classList.remove("pressed"));
+          btn.addEventListener("pointercancel", () => btn.classList.remove("pressed"));
+          btn.addEventListener("pointerleave", () => btn.classList.remove("pressed"));
+
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.key;
+            if (key) handleKey(key);
+          });
+        });
+
+        function startAddHold() {
+          clearTimeout(addHoldTimer);
+          addHoldTimer = setTimeout(() => {
+            activateToxicForce();
+          }, 2000);
+        }
+
+        function cancelAddHold() {
+          clearTimeout(addHoldTimer);
+        }
+
+        // '+' only: no .pressed (silent during long-press); normal tap still selects via syncOperatorSelection.
+        addButton.addEventListener("pointerdown", () => {
+          suppressAddOperatorHighlightOnce = false;
+          startAddHold();
+        });
+        addButton.addEventListener("pointerup", cancelAddHold);
+        addButton.addEventListener("pointercancel", cancelAddHold);
+        addButton.addEventListener("pointerleave", cancelAddHold);
+
+        addButton.addEventListener("click", () => {
+          handleKey("add");
+        });
+
+        // Prevent accidental browser gestures and scrolling on mobile.
+        document.addEventListener(
+          "touchmove",
+          (event) => {
+            event.preventDefault();
+          },
+          { passive: false }
+        );
+
+        // Keep sizing stable on orientation changes.
+        window.addEventListener("resize", updateDisplay);
+        syncOperatorSelection();
+        updateDisplay();
+      })();
+    </script>
+  </body>
+</html>
